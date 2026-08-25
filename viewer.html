@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stability Prototype Viewer</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-row">
+    <div>
+      <h1 id="pageTitle">Stability prototype</h1>
+      <p id="pageSubtitle"></p>
+    </div>
+    <a class="home-link" href="index.html">← Index</a>
+  </div>
+  <nav id="topnav" class="topnav"></nav>
+</header>
+
+<div class="app">
+  <section class="panel">
+    <h2>Central charges of simple objects</h2>
+    <div id="controls"></div>
+
+    <h3>Display</h3>
+    <label class="small"><input id="showPhase" type="checkbox" checked> Show phase</label>
+    <div class="legend"></div>
+    <div class="small">Lower phase → higher phase</div>
+
+    <h3>Preset</h3>
+    <button id="randomBtn">Random central charges</button>
+    <button id="resetBtn">Reset</button>
+
+    <h3>Underlying quiver</h3>
+    <div id="underlyingQuiver" class="ladder small"></div>
+
+    <h3>Stability convention</h3>
+    <div class="small">
+      Assume every <code>Z(Sᵢ)</code> lies in the upper half-plane.
+      Stable means <code>φ(Y) &lt; φ(X)</code> for every nonzero proper subrepresentation
+      <code>Y ⊂ X</code>; semistable means <code>φ(Y) ≤ φ(X)</code>.
+    </div>
+  </section>
+
+  <section class="panel main-panel">
+    <div class="main-head">
+      <h2 id="mainTitle">Objects</h2>
+      <div id="filters"></div>
+    </div>
+    <div id="viewTabs" class="view-tabs" role="tablist"></div>
+    <div id="mainView"></div>
+  </section>
+
+  <aside class="panel">
+    <h2>Selected object</h2>
+    <div id="details" class="small">Select an object.</div>
+    <h3>Note</h3>
+    <div id="note" class="small"></div>
+  </aside>
+</div>
+
+<script src="js/stability.js"></script>
+<script src="js/viewer.js"></script>
+</body>
+</html>
